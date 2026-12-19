@@ -744,7 +744,7 @@ namespace L4D2Launcher
                     }
                     if (!m_isClosing)
                     {
-                        m_server.Start(m_settings);
+                        m_server.Start(m_settings, opensGame || GameClient.IsRunning);
                     }
                 },
                 delegate(Exception error)

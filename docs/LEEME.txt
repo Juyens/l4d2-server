@@ -14,6 +14,9 @@ PRIMERA VEZ
 3. Pulsa "Link playit" y aprueba el programa en la página que se abre.
 4. Pulsa "Create tunnel" y, en la página que se abre, crea un túnel de tipo
    Left 4 Dead 2 para el agente que acabas de aprobar, con puerto local 27015.
+   En "Local Address" pon la IP de tu PC en tu red (la que muestra el launcher,
+   por ejemplo 192.168.0.6), no 127.0.0.1: el servidor ignora lo que le llega
+   desde 127.0.0.1 y nadie podría entrar.
    Esto se hace una sola vez. No hace falta instalar la app de playit.
 5. Pulsa "Download and start server". Baja unos 5 GB de Steam. Si la ventana de
    SteamCMD se queda quieta varios minutos, ciérrala y la descarga continúa.
@@ -29,6 +32,8 @@ CADA VEZ QUE QUIERAS JUGAR
    Deja abierta la ventana negra del servidor.
 3. Copia lo que aparece en "Friends type" y pásalo a tus amigos.
 4. Tú entras con el comando que muestra el launcher cuando dice "Server ready".
+   Si juegas en la misma PC, el servidor arranca sin VAC (-insecure): si no,
+   Steam te expulsa a los pocos segundos con "No Steam logon".
 
 
 CÓMO ENTRAN LOS AMIGOS
