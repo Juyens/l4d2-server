@@ -73,6 +73,7 @@ namespace L4D2Launcher
         private readonly NumericUpDown m_spectators = new NumericUpDown();
         private readonly CheckBox m_fill = new CheckBox();
         private readonly CheckBox m_hardAi = new CheckBox();
+        private readonly CheckBox m_disableVac = new CheckBox();
         private readonly ComboBox m_map = new ComboBox();
         private readonly LinkLabel m_getMaps = new LinkLabel();
         private List<Campaign> m_campaigns = new List<Campaign>();
@@ -185,6 +186,9 @@ namespace L4D2Launcher
             m_hardAi.Text = "Hard infected AI";
             m_hardAi.SetBounds(350, 110, 175, 24);
             m_options.Controls.Add(m_hardAi);
+            m_disableVac.Text = "Turn VAC off";
+            m_disableVac.SetBounds(350, 168, 175, 24);
+            m_options.Controls.Add(m_disableVac);
 
             m_summary.SetBounds(12, 194, 512, 40);
             m_summary.ForeColor = SystemColors.GrayText;
@@ -428,6 +432,7 @@ namespace L4D2Launcher
             m_spectators.Value = m_settings.Spectators;
             m_fill.Checked = m_settings.FillWithBots;
             m_hardAi.Checked = m_settings.HardInfectedAi;
+            m_disableVac.Checked = m_settings.DisableVac;
             m_port.Value = m_settings.Port;
             Select(m_map, m_settings.Map);
             if (m_map.SelectedItem == null)
@@ -448,6 +453,7 @@ namespace L4D2Launcher
             m_settings.Spectators = (int)m_spectators.Value;
             m_settings.FillWithBots = m_fill.Checked;
             m_settings.HardInfectedAi = m_hardAi.Checked;
+            m_settings.DisableVac = m_disableVac.Checked;
             m_settings.Port = (int)m_port.Value;
             m_settings.Map = SelectedMap();
             m_settings.Difficulty = ((Choice)m_difficulty.SelectedItem).Value;
@@ -484,6 +490,7 @@ namespace L4D2Launcher
             m_fill.Enabled = !m_server.IsRunning && !isCompetitive;
             m_difficulty.Enabled = !m_server.IsRunning && !isCompetitive;
             m_hardAi.Enabled = !m_server.IsRunning && !isCompetitive && mode != "versus";
+            m_disableVac.Enabled = !m_server.IsRunning;
         }
 
         private void UpdateSummary()
@@ -744,7 +751,7 @@ namespace L4D2Launcher
                     }
                     if (!m_isClosing)
                     {
-                        m_server.Start(m_settings, opensGame || GameClient.IsRunning);
+                        m_server.Start(m_settings);
                     }
                 },
                 delegate(Exception error)
@@ -830,6 +837,10 @@ namespace L4D2Launcher
                     {
                         // srcds ignores packets that come from 127.0.0.1 itself.
                         Log("Server ready. From this PC, join with: " + ConnectCommand(RconClient.LocalAddress() + ":" + m_settings.Port));
+                        if (GameClient.IsRunning && !m_settings.DisableVac)
+                        {
+                            Log("If the server drops you with \"No Steam logon\", stop it, tick Turn VAC off and start it again.");
+                        }
                     }
                 });
         }

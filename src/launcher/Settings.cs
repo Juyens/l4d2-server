@@ -44,6 +44,7 @@ namespace L4D2Launcher
         public string Password { get; set; }
         public int Port { get; set; }
         public bool UsePlayit { get; set; }
+        public bool DisableVac { get; set; }
 
         public Settings()
         {

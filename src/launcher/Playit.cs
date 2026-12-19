@@ -194,7 +194,7 @@ namespace L4D2Launcher
                 string disabled = Get(tunnel, "disabled_reason") as string;
                 string address = Get(tunnel, "display_address") as string ?? "";
                 // Without a local port the agent falls back to the public one.
-                string localPort = AgentField(tunnel, "local_port") ?? address.Substring(address.LastIndexOf(':') + 1);
+                string localPort = LocalPort(tunnel) ?? address.Substring(address.LastIndexOf(':') + 1);
                 if (localPort != port.ToString())
                 {
                     other = "The playit tunnel points to local port " + localPort + ", but the server uses " + port + ".";
@@ -205,25 +205,16 @@ namespace L4D2Launcher
                     other = "The playit tunnel is disabled: " + disabled;
                     continue;
                 }
-                // srcds drops packets that come from 127.0.0.1, so a tunnel that delivers there
-                // looks ready but nobody gets in. It has to deliver to this PC's network address.
-                string localIp = AgentField(tunnel, "local_ip");
-                if (localIp != null && localIp.StartsWith("127."))
-                {
-                    other = "The playit tunnel sends players to " + localIp + ", where the server ignores them. "
-                        + "Press Open tunnels, edit the tunnel and set Local Address to " + RconClient.LocalAddress() + ".";
-                    continue;
-                }
                 return new PlayitStatus { Address = address };
             }
             foreach (Dictionary<string, object> pending in Items(data, "pending"))
             {
                 other = "playit is preparing the tunnel: " + (Get(pending, "status_msg") as string);
             }
-            return new PlayitStatus { Message = other ?? "No tunnel yet. Press Create tunnel: type Left 4 Dead 2, local address " + RconClient.LocalAddress() + ", local port " + port + "." };
+            return new PlayitStatus { Message = other ?? "No tunnel yet. Press Create tunnel: type Left 4 Dead 2, local port " + port + "." };
         }
 
-        private static string AgentField(Dictionary<string, object> tunnel, string name)
+        private static string LocalPort(Dictionary<string, object> tunnel)
         {
             var config = Get(tunnel, "agent_config") as Dictionary<string, object>;
             if (config == null)
@@ -232,7 +223,7 @@ namespace L4D2Launcher
             }
             foreach (Dictionary<string, object> field in Items(config, "fields"))
             {
-                if (Get(field, "name") as string == name)
+                if (Get(field, "name") as string == "local_port")
                 {
                     return Get(field, "value") as string;
                 }
