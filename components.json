@@ -1,0 +1,14 @@
+[
+  { "name": "steamcmd", "file": "steamcmd.zip", "url": "https://steamcdn-a.akamaihd.net/client/installer/steamcmd.zip", "sha256": "7669b170dee42db8ee2273775ed7dfb2d173bdba1b849f70d2c7b379290bce13" },
+  { "name": "metamod", "file": "metamod.zip", "url": "https://mms.alliedmods.net/mmsdrop/1.12/mmsource-1.12.0-git1231-windows.zip", "sha256": "9ea0df1022e49af680a0abfd037f91ffc331f6bda113e161d2c460e3a76fce32" },
+  { "name": "sourcemod", "file": "sourcemod.zip", "url": "https://sm.alliedmods.net/smdrop/1.12/sourcemod-1.12.0-git7265-windows.zip", "sha256": "63dbf5da2557c10b3986791fd29e5b95e9282777837769ef29378bb0e1fc7784" },
+  { "name": "l4dtoolz", "file": "toolz_main.zip", "url": "https://github.com/lakwsh/l4dtoolz/releases/download/2.5.1/l4dtoolz-2.5.1-main.zip", "sha256": "86c5461a69fd756b8c90d48553a7111a3d7814012aa0bd3c510aae5591fb1049" },
+  { "name": "sourcescramble", "file": "sourcescramble.zip", "url": "https://github.com/nosoop/SMExt-SourceScramble/releases/download/0.8.2.5/package.zip", "sha256": "15b430f78af1b6ae99c275530df2ddb7069bb08d500cbcacfeaebc095b724cae" },
+  { "name": "actions", "file": "actions.zip", "url": "https://github.com/Vinillia/actions.ext/releases/download/v3.9.2/actions.ext.zip", "sha256": "e093ca79bf977b48fdb318b4fa4bc3ab1ce01c7ad7cf0c871354a52e5f8fdd15" },
+  { "name": "left4dhooks", "file": "l4dhooks.zip", "url": "https://github.com/SilvDev/Left4DHooks/archive/7672bdefc4e03a693ae7fdc06e470df41b4cc069.zip", "sha256": "95521a4115adf2b6d0f957439959dba2d3d85edef1e3782ecf256c961f3e99f7" },
+  { "name": "harry", "file": "harry.zip", "url": "https://github.com/fbef0102/L4D1_2-Plugins/releases/download/2026_12_16_0559/Harry-L4D1_2-Plugins-1.12.zip", "sha256": "23d101b9ce7d27240fbc568404d7965487c0d7e918326d7567754735ff548d5f" },
+  { "name": "moyu", "file": "moyu.zip", "url": "https://github.com/Target5150/MoYu_Server_Stupid_Plugins/archive/50c457a46178cb108a603b530894635d825a94b8.zip", "sha256": "57f408af1c6aa2c50a849530819d44d201824f23cc9f7b5744f812021a506c26" },
+  { "name": "left4fix", "file": "left4fix.zip", "url": "https://github.com/LuxLuma/Left-4-fix/archive/a3016b7c182049ca77ad3f817a7124ed812d5880.zip", "sha256": "82f5b11c69b35c8a317295198adcd330d72e2b64e8ba595c2479e7edcd3fd1a7" },
+  { "name": "competitive", "file": "competitive-1.0.0.zip", "url": "https://github.com/SirPlease/L4D2-Competitive-Rework/releases/download/v1.0.0/L4D2-Competitive-Rework-v1.0.0-windows.zip", "sha256": "574940f8b28ffe9c3fe167486313eabb0abc7d1daf2e5d8884eb32dfc5c60151" },
+  { "name": "playitd", "file": "playitd.exe", "url": "https://github.com/playit-cloud/playit-agent/releases/download/v2.1.1/playitd-windows-x86_64-signed.exe", "sha256": "7b39d362b045b929e93c52a389172bfc0f323c4e0578255854391a9478d0b636" }
+]

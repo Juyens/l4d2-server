@@ -1,0 +1,87 @@
+﻿SERVIDOR DE LEFT 4 DEAD 2
+=========================
+
+Para hostear solo necesitas Windows 10 u 11, unos 10 GB libres y una cuenta
+gratuita de playit.gg. No hay que abrir puertos en el router.
+
+
+PRIMERA VEZ
+-----------
+1. Descomprime la carpeta en una ruta corta y sin acentos, por ejemplo
+   C:\L4D2-Server. No la ejecutes desde dentro del zip.
+2. Abre "L4D2 Server.exe". Si Windows muestra un aviso azul, es porque el
+   programa no tiene firma: "Más información" y luego "Ejecutar de todas formas".
+3. Pulsa "Link playit" y aprueba el programa en la página que se abre.
+4. Pulsa "Create tunnel" y, en la página que se abre, crea un túnel de tipo
+   Left 4 Dead 2 para el agente que acabas de aprobar, con puerto local 27015.
+   Esto se hace una sola vez. No hace falta instalar la app de playit.
+5. Pulsa "Download and start server". Baja unos 5 GB de Steam. Si la ventana de
+   SteamCMD se queda quieta varios minutos, ciérrala y la descarga continúa.
+
+
+CADA VEZ QUE QUIERAS JUGAR
+--------------------------
+1. Elige modo, jugadores por equipo y mapa.
+2. Pulsa "Start server". Si tú también vas a jugar en esa PC, responde "Sí" a la
+   pregunta: el launcher abre el juego y después enciende el servidor. Steam no
+   deja abrir el juego con el servidor ya encendido, así que si lo cierras a
+   mitad de partida tendrás que detener el servidor y empezar de nuevo.
+   Deja abierta la ventana negra del servidor.
+3. Copia lo que aparece en "Friends type" y pásalo a tus amigos.
+4. Tú entras con el comando que muestra el launcher cuando dice "Server ready".
+
+
+CÓMO ENTRAN LOS AMIGOS
+----------------------
+No instalan nada. En el juego: Opciones, Teclado/Ratón, activar la consola de
+desarrollador. Luego abren la consola (tecla a la izquierda del 1) y pegan el
+comando "connect ..." que les pasaste. No se entra por el lobby del juego,
+porque solo admite 4 u 8 jugadores.
+
+
+DENTRO DEL JUEGO (se escribe en el chat)
+----------------------------------------
+!join       entrar a sobrevivientes
+!infected   entrar a infectados (versus)
+!spec       pasar a espectador
+
+
+LÍMITES
+-------
+El motor admite 31 plazas entre jugadores, bots y espectadores. Por eso el
+máximo en versus es 15 contra 15, y 20 contra 20 no es posible. Con más de
+24 personas puede haber tirones o cierres.
+
+"Hard infected AI" hace que los infectados especiales ataquen mejor y con más
+agresividad. Solo funciona en campaña y realismo.
+
+"Fill teams with bots" completa los equipos con bots. En equipos grandes
+ocupan plazas y alguien puede quedarse sin entrar.
+
+
+COMPETITIVO (ZONEMOD)
+---------------------
+Elige "Competitive (ZoneMod)" en "Mode". Los equipos son de 4 contra 4 o menos,
+con sus propias reglas, armas y objetos. Al entrar, todos escriben !ready en el
+chat y la ronda empieza cuando están listos. Para cambiar de equipo se usa la
+tecla M, porque !join e !infected no existen en este modo. El servidor bloquea
+las modificaciones de armas, apariencia y sonido.
+
+
+CAMPAÑAS PERSONALIZADAS
+-----------------------
+1. Pulsa "Get custom campaigns" y suscríbete a la que quieras en el Workshop.
+2. Abre Left 4 Dead 2 y espera a que se descargue. Luego cierra el juego.
+3. Elígela en "Map": aparece con "(custom)". En versus solo salen las que tienen
+   versus.
+4. Pulsa "Copy" y pega el mensaje en el chat: incluye el enlace del Workshop
+   para que tus amigos se suscriban, y el comando para entrar.
+
+Todos necesitan la campaña. Quien no la tenga no podrá entrar. Si el .vpk no
+viene del Workshop, cópialo en server\left4dead2\addons y pásalo a tus amigos.
+
+
+PASARLO A OTRO AMIGO
+--------------------
+Pasa siempre el zip original. NUNCA tu carpeta ya usada: config\playit.toml es
+la llave de tu túnel y cualquiera que la tenga puede usarlo.
