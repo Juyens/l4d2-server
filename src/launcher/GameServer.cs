@@ -11,6 +11,8 @@ namespace L4D2Launcher
     // Installs, starts and stops the dedicated server.
     internal sealed class GameServer
     {
+        private static readonly string s_consoleLog = Path.Combine(Paths.Game, "console.log");
+
         private Process m_process;
         private string m_rconPassword;
         private int m_port;
@@ -101,7 +103,8 @@ namespace L4D2Launcher
             m_port = settings.Port;
             ServerConfig.Apply(settings, m_rconPassword);
 
-            string args = "-console -game left4dead2 -port " + settings.Port
+            TryDeleteConsoleLog();
+            string args = "-console -condebug -game left4dead2 -port " + settings.Port
                 + " -maxplayers " + Settings.MaxClients + " +sv_setmax " + Settings.MaxClients
                 + (settings.IsCompetitive ? " -tickrate " + Settings.CompetitiveTickrate : "")
                 + " +mp_gamemode " + settings.GameMode + " +map \"" + settings.Map + " " + settings.GameMode + "\"";
@@ -110,6 +113,37 @@ namespace L4D2Launcher
                 UseShellExecute = false,
                 WorkingDirectory = Paths.Server
             });
+        }
+
+        // The last lines of the server's own window, to show why it does not start.
+        public static string ConsoleTail()
+        {
+            try
+            {
+                using (var stream = new FileStream(s_consoleLog, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete))
+                {
+                    stream.Seek(-Math.Min(stream.Length, 4096), SeekOrigin.End);
+                    string[] lines = new StreamReader(stream).ReadToEnd().Split('\n')
+                        .Select(line => line.Trim()).Where(line => line.Length > 0).ToArray();
+                    return string.Join("\n", lines.Skip(Math.Max(0, lines.Length - 8)).Select(line => "  " + line));
+                }
+            }
+            catch (IOException)
+            {
+                return "  (it wrote nothing)";
+            }
+        }
+
+        private static void TryDeleteConsoleLog()
+        {
+            try
+            {
+                File.Delete(s_consoleLog);
+            }
+            catch (IOException)
+            {
+                // Another program has it open: the new lines go after the old ones.
+            }
         }
 
         public string Command(string command)

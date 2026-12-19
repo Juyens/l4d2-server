@@ -567,7 +567,7 @@ namespace L4D2Launcher
             {
                 m_wasRunning = false;
                 m_server.Stop();
-                Log("The server has closed.");
+                Log("The server has closed. Its last lines:\n" + GameServer.ConsoleTail());
                 UpdateState();
             }
             if (m_ticks % 5 == 1)
@@ -800,8 +800,14 @@ namespace L4D2Launcher
             RunInBackground(
                 delegate
                 {
-                    for (int i = 0; i < 90 && !isReady && m_server.IsRunning; ++i)
+                    DateTime warning = DateTime.UtcNow.AddSeconds(90);
+                    while (!isReady && m_server.IsRunning)
                     {
+                        if (DateTime.UtcNow > warning)
+                        {
+                            warning = DateTime.MaxValue;
+                            LogFromWorker("The server is taking long, still waiting. Its last lines:\n" + GameServer.ConsoleTail());
+                        }
                         Thread.Sleep(2000);
                         try
                         {
@@ -824,10 +830,6 @@ namespace L4D2Launcher
                     {
                         // srcds ignores packets that come from 127.0.0.1 itself.
                         Log("Server ready. From this PC, join with: " + ConnectCommand(RconClient.LocalAddress() + ":" + m_settings.Port));
-                    }
-                    else if (m_server.IsRunning)
-                    {
-                        Log("The server is taking too long. Check its black window for errors.");
                     }
                 });
         }
@@ -875,6 +877,18 @@ namespace L4D2Launcher
                         Log(text);
                     }
                 });
+        }
+
+        private void LogFromWorker(string text)
+        {
+            try
+            {
+                BeginInvoke(new Action(delegate { Log(text); }));
+            }
+            catch (InvalidOperationException)
+            {
+                // The window closed meanwhile.
+            }
         }
 
         private void Log(string text)

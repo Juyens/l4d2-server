@@ -1,5 +1,7 @@
 using System;
 using System.IO;
+using System.Net;
+using System.Net.NetworkInformation;
 using System.Net.Sockets;
 using System.Text;
 
@@ -16,8 +18,7 @@ namespace L4D2Launcher
         {
             using (var client = new TcpClient())
             {
-                // srcds listens on the machine address, not always on loopback.
-                client.Connect(LocalAddress(), port);
+                client.Connect(ListeningAddress(port), port);
                 client.ReceiveTimeout = 5000;
                 client.SendTimeout = 5000;
                 NetworkStream stream = client.GetStream();
@@ -48,6 +49,20 @@ namespace L4D2Launcher
                     sb.Append(reply.Body);
                 }
             }
+        }
+
+        // srcds takes commands on a single address. With Hamachi, a VPN or several network cards
+        // there is no telling which one it picked, so ask Windows.
+        private static IPAddress ListeningAddress(int port)
+        {
+            foreach (IPEndPoint listener in IPGlobalProperties.GetIPGlobalProperties().GetActiveTcpListeners())
+            {
+                if (listener.Port == port && listener.AddressFamily == AddressFamily.InterNetwork)
+                {
+                    return listener.Address.Equals(IPAddress.Any) ? IPAddress.Loopback : listener.Address;
+                }
+            }
+            throw new InvalidOperationException("The server does not take commands yet.");
         }
 
         public static string LocalAddress()
