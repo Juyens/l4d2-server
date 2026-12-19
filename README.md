@@ -1,6 +1,6 @@
 # Servidor portable de L4D2
 
-Launcher para hostear Left 4 Dead 2 entre amigos y compartirlo por playit.gg, sin abrir puertos en el router. Admite campaña y versus con equipos de más de 4 jugadores (hasta 15 contra 15), competitivo con ZoneMod y campañas del Workshop.
+Launcher para hostear Left 4 Dead 2 entre amigos y compartirlo por playit.gg, sin abrir puertos en el router. Admite campaña y versus con equipos de más de 4 jugadores (hasta 15 contra 15), competitivo con ZoneMod (también en equipos grandes) y campañas del Workshop.
 
 Para jugar, descarga `L4D2-Server.zip` desde [Releases](../../releases/latest), descomprímelo y abre `L4D2 Server.exe`. La guía para quien lo usa está en [docs/LEEME.txt](docs/LEEME.txt).
 
@@ -28,7 +28,7 @@ Reconstruir no toca `server\` ni `config\` dentro de `dist\L4D2-Server`. El zip 
 
 Si una actualización de L4D2 rompe algo, lo habitual es subir las versiones de `components.json` (Left4DHooks, L4DToolZ y los plugins) y reconstruir.
 
-ZoneMod trae su propio juego de plugins y no puede convivir con el de equipos grandes. Por eso va en `files\overlay_competitive`, y `ServerConfig.cs` cambia uno por otro según el modo elegido.
+ZoneMod trae su propio juego de plugins y no puede convivir con el de equipos grandes. Por eso va en `files\overlay_competitive`, y `ServerConfig.cs` cambia uno por otro según el modo elegido. Hasta 4 por equipo se usan sus configuraciones oficiales. Con más se usa `zmbig`, que `build.ps1` deriva de `zonemod`: `src/plugins/launcher_big_teams.sp` quita el tope de 4 del juego y `ServerConfig.cs` escribe los límites según el tamaño del equipo.
 
 ## Créditos
 

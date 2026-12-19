@@ -128,6 +128,31 @@ $serverCfg = Get-Content "$comp\cfg\server.cfg" |
 $serverCfg += '', 'exec launcher.cfg'
 [IO.File]::WriteAllLines("$comp\cfg\server.cfg", [string[]]$serverCfg)
 
+# --- ZoneMod for more than 4 per team: its rules, plus the fixes for 5 or more survivors.
+# The launcher writes confogl.cfg there, with the limits for the chosen team size.
+$compSm = "$comp\addons\sourcemod"
+$bigFixes = 'l4d_survivor_identity_fix', 'l4d2_fix_character_mixed', 'l4d2_rescue_vehicle_multi',
+    'l4d2_transition_info_fix', 'l4d2_vocalizebasedmodel', 'l4dafkfix_deadbot', 'l4d_versus_waitforfinalefix'
+New-Dir "$compSm\plugins\optional\bigteams"
+foreach ($p in $bigFixes) {
+    Copy-Item "$sm\plugins\$p.smx" "$compSm\plugins\optional\bigteams"
+    if (Test-Path "$sm\gamedata\$p.txt") { Copy-Item "$sm\gamedata\$p.txt" "$compSm\gamedata" }
+}
+$out = & "$spRoot\spcomp.exe" "$root\src\plugins\launcher_big_teams.sp" "-i$spRoot\include" "-o$compSm\plugins\optional\bigteams\launcher_big_teams.smx"
+if ($LASTEXITCODE -ne 0) { $out | Write-Host; throw 'Failed to compile launcher_big_teams' }
+
+$zonemod = "$comp\cfg\cfgogl\zonemod"
+$big = "$comp\cfg\cfgogl\zmbig"
+New-Dir $big
+Copy-Item "$zonemod\confogl_off.cfg", "$zonemod\mapinfo.txt" $big
+$plugins = @('launcher_big_teams') + $bigFixes | ForEach-Object { "sm plugins load optional/bigteams/$_.smx" }
+[IO.File]::WriteAllLines("$big\confogl_plugins.cfg", [string[]]($plugins + 'exec cfgogl/zonemod/confogl_plugins.cfg'))
+$perTeam = 'l4d_ready_cfg_name|confogl_pills_limit|z_common_limit|exec cfgogl/zonemod/zonemod\.cfg'
+$base = Get-Content "$zonemod\confogl.cfg" | Where-Object { $_ -notmatch $perTeam }
+[IO.File]::WriteAllLines("$big\base.cfg", [string[]](@($base) + 'exec cfgogl/zmbig/zmbig.cfg'))
+$rules = Get-Content "$zonemod\zonemod.cfg" | Where-Object { $_ -notmatch '^\s*l4d_wlimits_' }
+[IO.File]::WriteAllLines("$big\zmbig.cfg", [string[]]$rules)
+
 # --- Launcher (compiler that ships with Windows: no SDK to build, no runtime to install)
 $csc = "$env:SystemRoot\Microsoft.NET\Framework64\v4.0.30319\csc.exe"
 $cs = Get-ChildItem (Join-Path $root 'src\launcher\*.cs') | ForEach-Object { $_.FullName }

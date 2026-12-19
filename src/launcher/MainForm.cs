@@ -496,7 +496,9 @@ namespace L4D2Launcher
             if (SelectedMode() == Settings.Competitive)
             {
                 m_summary.Text = size + " vs " + size + " with ZoneMod rules. Everyone types !ready in chat to start."
-                    + "\r\nThe server blocks custom skins, sounds and weapon mods.";
+                    + (size > Settings.OfficialCompetitiveTeam
+                        ? "\r\nUnofficial size: limits scale from 4 vs 4. Blocks skins and weapon mods."
+                        : "\r\nThe server blocks custom skins, sounds and weapon mods.");
             }
             else if (SelectedMode() == "versus")
             {

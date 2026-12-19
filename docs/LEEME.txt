@@ -61,8 +61,10 @@ ocupan plazas y alguien puede quedarse sin entrar.
 
 COMPETITIVO (ZONEMOD)
 ---------------------
-Elige "Competitive (ZoneMod)" en "Mode". Los equipos son de 4 contra 4 o menos,
-con sus propias reglas, armas y objetos. Al entrar, todos escriben !ready en el
+Elige "Competitive (ZoneMod)" en "Mode". Trae sus propias reglas, armas y
+objetos, de 1 contra 1 a 15 contra 15. ZoneMod está hecho para 4 contra 4: con
+equipos más grandes el launcher aumenta en proporción las armas, las pastillas y
+la vida del Tank, así que no es un formato oficial. Al entrar, todos escriben !ready en el
 chat y la ronda empieza cuando están listos. Para cambiar de equipo se usa la
 tecla M, porque !join e !infected no existen en este modo. El servidor bloquea
 las modificaciones de armas, apariencia y sonido.

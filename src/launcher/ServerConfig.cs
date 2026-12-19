@@ -22,6 +22,10 @@ namespace L4D2Launcher
             Directory.CreateDirectory(botData);
 
             File.WriteAllText(Path.Combine(cfg, "launcher.cfg"), BuildLauncherCfg(settings, rconPassword), c_utf8);
+            if (settings.IsBigCompetitive)
+            {
+                File.WriteAllText(Path.Combine(cfg, @"cfgogl\zmbig\confogl.cfg"), BuildBigCompetitiveCfg(settings.TeamSize), c_utf8);
+            }
             File.WriteAllText(Path.Combine(pluginCfg, "l4dmultislots.cfg"), BuildMultiSlotsCfg(settings), c_utf8);
             File.WriteAllText(Path.Combine(pluginCfg, "l4dinfectedbots.cfg"), BuildInfectedBotsCfg(settings), c_utf8);
             File.WriteAllText(Path.Combine(pluginCfg, "l4d_afk_commands.cfg"), BuildTeamCommandsCfg(), c_utf8);
@@ -103,6 +107,33 @@ namespace L4D2Launcher
                 "sv_maxplayers " + s.PlayerSlots,
                 "sv_visiblemaxplayers " + s.PlayerSlots,
                 "sm_cvar z_difficulty " + s.Difficulty);
+        }
+
+        // ZoneMod sets its limits for 4 per team, so here they grow with the team.
+        private static string BuildBigCompetitiveCfg(int team)
+        {
+            int guns = (int)Math.Ceiling(team * 3 / 4.0);
+            int perClass = (int)Math.Ceiling(team / 4.0);
+            var lines = new List<string>
+            {
+                "l4d_ready_cfg_name \"" + team + "v" + team + " ZoneMod\"",
+                "confogl_addcvar survivor_limit " + team,
+                "confogl_addcvar z_max_player_zombies " + team,
+                "confogl_addcvar z_tank_health " + team * 1000,
+                "confogl_addcvar z_common_limit " + Math.Min(50, 30 + (team - 4) * 2),
+                "confogl_addcvar confogl_pills_limit " + (team + 1) / 2
+            };
+            foreach (string name in new[] { "smoker", "boomer", "hunter", "spitter", "jockey", "charger" })
+            {
+                lines.Add("confogl_addcvar z_versus_" + name + "_limit " + perClass);
+            }
+            lines.Add("l4d_wlimits_add " + guns + " 1 weapon_smg_silenced weapon_smg");
+            lines.Add("l4d_wlimits_add " + guns + " 1 weapon_pumpshotgun weapon_shotgun_chrome");
+            lines.Add("l4d_wlimits_add " + perClass + " 0 weapon_pistol_magnum");
+            lines.Add("l4d_wlimits_add 0 1 weapon_hunting_rifle weapon_sniper_scout weapon_sniper_awp");
+            lines.Add("l4d_wlimits_lock");
+            lines.Add("exec cfgogl/zmbig/base.cfg");
+            return Lines(lines.ToArray());
         }
 
         private static string BuildMultiSlotsCfg(Settings s)

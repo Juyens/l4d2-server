@@ -26,7 +26,8 @@ namespace L4D2Launcher
     {
         public const int MaxClients = 31;
         public const int MaxVersusTeam = 15;
-        public const int MaxCompetitiveTeam = 4;
+        // Above 4 players ZoneMod runs with limits scaled by the launcher.
+        public const int OfficialCompetitiveTeam = 4;
         public const string Competitive = "zonemod";
         // srcds runs at about 64 frames per second on Windows, so the usual 100 ticks would stutter.
         public const int CompetitiveTickrate = 60;
@@ -67,6 +68,11 @@ namespace L4D2Launcher
             get { return Mode == Competitive; }
         }
 
+        public bool IsBigCompetitive
+        {
+            get { return IsCompetitive && TeamSize > OfficialCompetitiveTeam; }
+        }
+
         // The mode the game itself runs.
         public string GameMode
         {
@@ -76,7 +82,7 @@ namespace L4D2Launcher
         // The ZoneMod variant for the team size.
         public string CompetitiveConfig
         {
-            get { return TeamSize == 4 ? "zonemod" : "zm" + TeamSize + "v" + TeamSize; }
+            get { return IsBigCompetitive ? "zmbig" : TeamSize == 4 ? "zonemod" : "zm" + TeamSize + "v" + TeamSize; }
         }
 
         public static string GameModeOf(string mode)
@@ -86,7 +92,7 @@ namespace L4D2Launcher
 
         public static int MaxTeamOf(string mode)
         {
-            return mode == Competitive ? MaxCompetitiveTeam : mode == "versus" ? MaxVersusTeam : MaxCoopTeam;
+            return mode == "versus" || mode == Competitive ? MaxVersusTeam : MaxCoopTeam;
         }
 
         public int MaxTeam
