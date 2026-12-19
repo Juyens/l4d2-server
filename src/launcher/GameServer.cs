@@ -92,7 +92,10 @@ namespace L4D2Launcher
             return IPGlobalProperties.GetIPGlobalProperties().GetActiveUdpListeners().Any(e => e.Port == port);
         }
 
-        public void Start(Settings settings)
+        // hostPlays: the host joins from this PC. Steam counts srcds as Left 4 Dead 2 on the
+        // same account, so it rejects the host's ticket a few seconds after joining ("No Steam
+        // logon", failure code 8). -insecure skips that check; it also turns VAC off.
+        public void Start(Settings settings, bool hostPlays)
         {
             var random = new byte[12];
             using (var generator = RandomNumberGenerator.Create())
@@ -107,6 +110,7 @@ namespace L4D2Launcher
             string args = "-console -condebug -game left4dead2 -port " + settings.Port
                 + " -maxplayers " + Settings.MaxClients + " +sv_setmax " + Settings.MaxClients
                 + (settings.IsCompetitive ? " -tickrate " + Settings.CompetitiveTickrate : "")
+                + (hostPlays ? " -insecure" : "")
                 + " +mp_gamemode " + settings.GameMode + " +map \"" + settings.Map + " " + settings.GameMode + "\"";
             m_process = Process.Start(new ProcessStartInfo(Paths.Srcds, args)
             {
